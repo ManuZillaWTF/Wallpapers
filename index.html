@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>Motion — Fondos animados</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101010;--panel:#181818;--muted:#aaa;--red:#e50914;--white:#f5f5f1}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--white);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input{font:inherit} button{cursor:pointer} .topbar{height:68px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;gap:38px;position:absolute;inset:0 0 auto;z-index:5;background:linear-gradient(#080808c9,transparent)}
+    .brand{font-size:1.55rem;font-weight:900;letter-spacing:-1.5px;color:var(--red);text-decoration:none}.brand span{color:white}
+    nav{display:flex;gap:22px;font-size:.88rem;color:#ddd} nav a{color:inherit;text-decoration:none}nav a:hover{color:#fff}
+    .top-actions{margin-left:auto;display:flex;align-items:center;gap:14px}.search-wrap{position:relative}.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;color:#ddd}.search{width:min(260px,35vw);height:38px;border:1px solid #ffffff72;background:#101010d9;color:#fff;padding:0 12px 0 38px;outline:none}.search:focus{border-color:white}.fav-filter{background:transparent;color:#fff;border:1px solid #ffffff77;border-radius:4px;padding:8px 12px;font-size:.85rem}.fav-filter.active{background:var(--red);border-color:var(--red)}
+    .hero{min-height:570px;height:min(75vh,760px);position:relative;display:flex;align-items:end;padding:120px clamp(22px,6vw,92px) 72px;background:linear-gradient(90deg,#101010 0%,#101010dc 26%,#10101045 68%,#10101055),linear-gradient(0deg,#101010 0%,transparent 45%),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=85') center 48%/cover}
+    .hero-copy{max-width:620px}.eyebrow{font-size:.77rem;letter-spacing:3px;text-transform:uppercase;color:#ddd;font-weight:700}.hero h1{font-size:clamp(2.6rem,6vw,5rem);line-height:.98;margin:12px 0 18px;letter-spacing:-2px}.hero p{color:#e2e2e2;max-width:550px;margin:0 0 24px;font-size:1.05rem}.hero-buttons{display:flex;gap:12px}.primary,.secondary{border:0;border-radius:4px;padding:11px 20px;font-weight:700;display:inline-flex;align-items:center;gap:9px}.primary{background:#fff;color:#111}.primary:hover{background:#ddd}.secondary{background:#555b;color:white}.secondary:hover{background:#555e}
+    main{position:relative;margin-top:-22px;padding:0 clamp(20px,5vw,76px) 70px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 0 14px}.section-head h2{font-size:1.35rem;margin:0}.count{color:var(--muted);font-size:.85rem}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 14px}.card{min-width:0;position:relative;cursor:pointer;transition:transform .22s ease;transform-origin:center}.card:hover{transform:scale(1.045);z-index:2}.preview{height:auto;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:5px;background:#222;box-shadow:0 5px 15px #0007}.preview video,.preview img{width:100%;height:100%;object-fit:cover;display:block}.shade{position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000a)}.card-meta{position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:end;justify-content:space-between;gap:8px}.card-title{font-weight:750;text-shadow:0 1px 5px #000}.card-subtitle{font-size:.78rem;color:#ddd}.badge{position:absolute;top:10px;left:10px;background:#111c;padding:4px 8px;border-radius:3px;font-size:.68rem;font-weight:800;letter-spacing:.5px}.heart{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid #ffffffa6;background:#1119;color:white;font-size:20px;line-height:1;flex:none}.heart:hover,.heart.selected{color:#ff5964;border-color:#ff5964;background:#151515e8}.empty{padding:60px 20px;text-align:center;color:#bbb;display:none}.empty strong{display:block;color:white;font-size:1.15rem;margin-bottom:8px}
+    footer{border-top:1px solid #ffffff12;padding:25px clamp(20px,5vw,76px);color:#777;font-size:.82rem}footer b{color:#aaa}
+    .modal{position:fixed;inset:0;background:#000e;z-index:10;display:none;align-items:center;justify-content:center;padding:24px}.modal.open{display:flex}.modal-content{width:min(1100px,100%);position:relative}.modal video,.modal img{display:block;width:100%;max-height:82vh;object-fit:contain;background:#000}.modal-close{position:absolute;right:-12px;top:-48px;width:40px;height:40px;border:0;border-radius:50%;background:#222;color:white;font-size:25px}.modal-caption{display:flex;justify-content:space-between;align-items:center;padding-top:12px;color:#ddd}.modal-caption strong{color:white}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#f5f5f1;color:#111;padding:10px 18px;border-radius:4px;opacity:0;transition:.2s;pointer-events:none;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{min-height:520px}}@media(max-width:650px){.topbar{height:60px;gap:15px}.brand{font-size:1.3rem}nav{display:none}.top-actions{gap:8px}.search{width:38px;padding-left:34px;border-color:transparent;background:transparent}.search:focus{width:170px;background:#101010e8;border-color:#fff}.fav-filter{padding:7px 9px}.hero{height:68vh;min-height:480px;padding-bottom:48px;background-position:58% center}.hero h1{font-size:3rem}.hero p{font-size:.95rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}.card:hover{transform:none}.card-meta{left:8px;right:8px;bottom:7px}.card-title{font-size:.85rem}.card-subtitle{font-size:.7rem}.heart{height:31px;width:31px}.badge{top:7px;left:7px;font-size:.6rem}.section-head h2{font-size:1.15rem}.modal{padding:14px}.modal-close{right:0;top:-48px}}
+    @media(max-width:380px){.grid{grid-template-columns:1fr}.preview{aspect-ratio:16/9}.search:focus{width:128px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Motion, inicio">MOTION<span>.</span></a>
+    <nav aria-label="Navegación"><a href="#inicio">Inicio</a><a href="#galeria">Explorar</a><a href="#galeria" id="nav-favorites">Mi lista</a></nav>
+    <div class="top-actions">
+      <label class="search-wrap" aria-label="Buscar fondos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search" class="search" type="search" placeholder="Buscar fondos…" autocomplete="off"></label>
+      <button class="fav-filter" id="favorites-toggle" type="button" aria-pressed="false">♥ Favoritos</button>
+    </div>
+  </header>
+  <section class="hero" id="inicio">
+    <div class="hero-copy"><div class="eyebrow">Tu pantalla, en movimiento</div><h1>Un fondo.<br>Otra dimensión.</h1><p>Descubre paisajes y escenas animadas para darle vida a tu escritorio. Elige uno y disfruta la vista a pantalla completa.</p><div class="hero-buttons"><button class="primary" id="explore"><span aria-hidden="true">▶</span> Explorar galería</button><button class="secondary" id="hero-fav"><span aria-hidden="true">＋</span> Mi lista</button></div></div>
+  </section>
+  <main id="galeria">
+    <div class="section-head"><h2 id="section-title">Fondos para descubrir</h2><span class="count" id="result-count"></span></div>
+    <section class="grid" id="grid" aria-label="Galería de fondos animados"></section>
+    <div class="empty" id="empty"><strong>No encontramos fondos</strong>Prueba con otro término o añade algunos favoritos.</div>
+  </main>
+  <footer><b>MOTION.</b> — Una pequeña colección de fondos en movimiento. Los archivos de muestra se sirven desde fuentes públicas; sustituye sus URLs por tus propios vídeos o GIFs.</footer>
+  <div class="modal" id="viewer" role="dialog" aria-modal="true" aria-label="Reproductor de fondo animado"><div class="modal-content"><button class="modal-close" id="close" aria-label="Cerrar">×</button><div id="media-slot"></div><div class="modal-caption"><strong id="modal-title"></strong><span>ESC para cerrar</span></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+    // Sustituye media y poster por las rutas de tus propios MP4 o GIF.
+    const sampleVideo='https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+    const items=[
+      {id:'flores',title:'Flores en cámara lenta',category:'Naturaleza',type:'MP4',media:sampleVideo,poster:'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85',description:'Un instante de primavera'},
+      {id:'montanas',title:'Luz sobre las montañas',category:'Paisajes',type:'MP4',media:sampleVideo,poster:'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85',description:'Amanecer en las alturas'},
+      {id:'oceano',title:'Azul infinito',category:'Océano',type:'MP4',media:sampleVideo,poster:'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85',description:'Respira con las olas'},
+      {id:'bosque',title:'El bosque despierta',category:'Naturaleza',type:'GIF',media:'https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif',poster:'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85',description:'Un paseo entre árboles'},
+      {id:'desierto',title:'Dunas doradas',category:'Paisajes',type:'MP4',media:sampleVideo,poster:'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=85',description:'Calma en el desierto'},
+      {id:'noche',title:'Noche estrellada',category:'Espacio',type:'GIF',media:'https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif',poster:'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=85',description:'Un universo por descubrir'},
+      {id:'lago',title:'Reflejos del lago',category:'Paisajes',type:'MP4',media:sampleVideo,poster:'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85',description:'Silencio junto al agua'},
+      {id:'ciudad',title:'Luces de la ciudad',category:'Urbano',type:'MP4',media:sampleVideo,poster:'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85',description:'La ciudad nunca duerme'}
+    ];
+    const grid=document.getElementById('grid'),search=document.getElementById('search'),toggle=document.getElementById('favorites-toggle'),viewer=document.getElementById('viewer');
+    let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem('motion-favorites')||'[]'))}catch{}
+    let onlyFavorites=false;
+    function render(){
+      const term=search.value.trim().toLocaleLowerCase('es');
+      const filtered=items.filter(x=>(!onlyFavorites||favorites.has(x.id))&&(!term||`${x.title} ${x.category} ${x.description}`.toLocaleLowerCase('es').includes(term)));
+      grid.innerHTML=filtered.map(x=>`<article class="card" data-id="${x.id}" tabindex="0" aria-label="Reproducir ${x.title}"><div class="preview"><img loading="lazy" src="${x.poster}" alt="${x.description}"><div class="shade"></div><span class="badge">${x.type} · ${x.category.toUpperCase()}</span><div class="card-meta"><div><div class="card-title">${x.title}</div><div class="card-subtitle">${x.description}</div></div><button class="heart ${favorites.has(x.id)?'selected':''}" data-fav="${x.id}" aria-label="${favorites.has(x.id)?'Quitar de':'Añadir a'} favoritos" aria-pressed="${favorites.has(x.id)}">${favorites.has(x.id)?'♥':'♡'}</button></div></div></article>`).join('');
+      document.getElementById('empty').style.display=filtered.length?'none':'block';document.getElementById('result-count').textContent=`${filtered.length} ${filtered.length===1?'fondo':'fondos'}`;
+      document.getElementById('section-title').textContent=onlyFavorites?'Mi lista':term?'Resultados de búsqueda':'Fondos para descubrir';
+      grid.querySelectorAll('.card').forEach(card=>{card.addEventListener('click',e=>{if(e.target.closest('[data-fav]')){e.stopPropagation();toggleFavorite(e.target.closest('[data-fav]').dataset.fav);return}openViewer(card.dataset.id)});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openViewer(card.dataset.id)}})});
+    }
+    function toggleFavorite(id){if(favorites.has(id)){favorites.delete(id);notify('Eliminado de favoritos')}else{favorites.add(id);notify('Añadido a favoritos')}localStorage.setItem('motion-favorites',JSON.stringify([...favorites]));render()}
+    function openViewer(id){const item=items.find(x=>x.id===id);if(!item)return;const slot=document.getElementById('media-slot');slot.innerHTML=item.type==='GIF'?`<img src="${item.media}" alt="${item.title}">`:`<video src="${item.media}" poster="${item.poster}" autoplay loop muted controls playsinline></video>`;document.getElementById('modal-title').textContent=item.title;viewer.classList.add('open');document.body.style.overflow='hidden';if(viewer.requestFullscreen)viewer.requestFullscreen().catch(()=>{});}
+    function closeViewer(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});viewer.classList.remove('open');document.getElementById('media-slot').innerHTML='';document.body.style.overflow=''}
+    let toastTimer;function notify(text){const toast=document.getElementById('toast');toast.textContent=text;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1700)}
+    search.addEventListener('input',render);toggle.addEventListener('click',()=>{onlyFavorites=!onlyFavorites;toggle.classList.toggle('active',onlyFavorites);toggle.setAttribute('aria-pressed',String(onlyFavorites));render()});
+    document.getElementById('hero-fav').addEventListener('click',()=>{onlyFavorites=true;toggle.classList.add('active');toggle.setAttribute('aria-pressed','true');render();document.getElementById('galeria').scrollIntoView({behavior:'smooth'})});
+    document.getElementById('nav-favorites').addEventListener('click',()=>{onlyFavorites=true;toggle.classList.add('active');toggle.setAttribute('aria-pressed','true');render()});
+    document.getElementById('explore').addEventListener('click',()=>document.getElementById('galeria').scrollIntoView({behavior:'smooth'}));
+    document.getElementById('close').addEventListener('click',closeViewer);viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer.classList.contains('open'))closeViewer()});document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&viewer.classList.contains('open'))closeViewer()});render();
+  </script>
+</body>
+</html>
