@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mis Wallpapers</title>
+</head>
+<body style="font-family:Arial;text-align:center;">
+<h1>Mis Wallpapers</h1>
+
+<img src="https://picsum.photos/800/450?1" width="400"><br><br>
+<img src="https://picsum.photos/800/450?2" width="400"><br><br>
+<img src="https://picsum.photos/800/450?3" width="400">
+
+</body>
+</html>
